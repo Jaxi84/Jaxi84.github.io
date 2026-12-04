@@ -18,13 +18,13 @@
     <main>
         <section class="case-hero case-hero-atm">
             <div class="container case-hero-inner">
-                <p class="eyebrow eyebrow-light">01 / University group project · OAMK</p>
+                <p class="eyebrow eyebrow-light">02 / University group project · OAMK</p>
                 <h1>ATM Group<br><em>Project</em></h1>
                 <p class="case-lead">My first larger software project: a Qt desktop client, REST API, relational
                     database and internet-accessible Linux deployment working as one system.</p>
                 <div class="case-meta"><span>Team of four</span><span>IN00ED14 · 15 ECTS</span><span>Individual grade 5
                         /
-                        5</span><span>Eight-week project</span></div>
+                        5</span><span>Eight-week project, spring 2026</span></div>
             </div>
         </section>
         <section class="section case-section">
@@ -39,7 +39,7 @@
                         Node.js/Express REST API, a MySQL database and a three-service Docker Compose environment
                         running on an Ubuntu LTS virtual machine in CSC Pouta.</p>
                     <p>The simulation supports PIN-based authentication, debit and credit accounts, dual cards, balance
-                        queries, withdrawals, deposits, transaction history and timeout behaviour. It is an educational
+                        queries, withdrawals, transaction history and timeout behaviour. It is an educational
                         project, not a production banking system.</p>
                 </div>
             </div>
@@ -86,15 +86,15 @@
                     </article>
                     <article><span>03</span>
                         <h3>Data layer</h3>
-                        <p>MySQL stores customers, accounts, cards, relationships, transactions, PIN-attempt tracking
-                            and withdrawal-limit data.</p>
+                        <p>MySQL stores customers, accounts, cards, card-account roles, transactions and PIN-attempt
+                            tracking. The final model has six tables.</p>
                     </article>
                     <article><span>04</span>
                         <h3>Deployment</h3>
-                        <p>A three-service Docker Compose environment ran the Node.js/Express API, MySQL and Nginx on
-                            an Ubuntu LTS virtual machine in CSC Pouta. Nginx acted as the reverse proxy and TLS
-                            endpoint
-                            for the project domain.</p>
+                        <p>A three-service Docker Compose environment ran the Node.js/Express API, MySQL and Nginx with
+                            health checks on an Ubuntu LTS virtual machine in CSC Pouta. Nginx acted as the reverse
+                            proxy and TLS endpoint for the project domain, with certificates from Let&rsquo;s
+                            Encrypt.</p>
                     </article>
                 </div>
             </div>
@@ -106,26 +106,96 @@
                     <h2>Infrastructure-minded<br><em>teamwork.</em></h2>
                 </div>
                 <div class="case-copy">
-                    <p class="lead">My main responsibilities were the relational database and the deployment
-                        environment.</p>
+                    <p class="lead">In the team&rsquo;s division of work I was responsible for the server environment,
+                        database setup, Docker, TLS and the project domain, and I helped others wherever help was
+                        needed.</p>
                     <ul class="case-list">
-                        <li>Designed the complete MySQL data model, ER diagram, database structure and seed data.</li>
-                        <li>Modelled customers, accounts, cards, card-account relationships, transactions and
-                            PIN-attempt tracking.</li>
-                        <li>Configured the Ubuntu LTS virtual machine, Docker Compose services, Nginx and TLS.</li>
-                        <li>Created scripts for service management, health checks and database reset.</li>
-                        <li>Supported integration through review, debugging and smaller implementation changes.</li>
-                        <li>Documented the system and produced UML and deployment-related material.</li>
+                        <li>Created the MySQL data model (ER diagram) and the database initialisation and seed data
+                            used for testing, and maintained the database during the project.</li>
+                        <li>Set up and maintained the Ubuntu LTS virtual machine and the Docker Compose environment:
+                            API, MySQL and Nginx with health checks and start-up order.</li>
+                        <li>Configured HTTPS for the project domain with Let&rsquo;s Encrypt: HTTP-to-HTTPS redirect,
+                            TLS 1.2 and 1.3, OCSP stapling, reverse proxy, rate limiting and CORS.</li>
+                        <li>Wrote nine Bash scripts for configuration checks, start and stop, health checks, logs, port
+                            checks, Nginx reload and database reset. Each developer could start an own test stack with
+                            one command.</li>
+                        <li>Supported integration: moved five backend model files to a shared connection pool,
+                            connected the authentication model to the database, fixed table-name case and
+                            request-method bugs, passed the JWT to the Qt debit window and built the wrong-PIN feedback
+                            in the login window.</li>
+                        <li>Produced the UML class diagrams for the technical specification.</li>
                     </ul>
-                    <p>The backend components were divided among other team members. On the Qt side, I mainly helped
-                        investigate integration and runtime problems rather than owning a frontend component. The team
-                        used separate Git branches, Kanban, hour tracking and weekly meetings, with pull requests to
-                        the main branch requiring approval from another team member.</p><a class="button button-primary"
-                        href="https://github.com/Jani-OAMK/ATM-group-project" target="_blank"
+                    <p>The REST models and routes (cards, authentication and customers, accounts and transactions) and
+                        the Qt views and timers were owned by the other three team members. On the Qt side I worked on
+                        debugging, code structure and final polish. The team used separate Git branches, Kanban, hour
+                        tracking and weekly meetings, with pull requests to the main branch requiring approval from
+                        another team member.</p><a class="button button-primary"
+                        href="https://github.com/Jaxi84/ATM-group-project" target="_blank"
                         rel="noopener noreferrer">View source repository <span aria-hidden="true">↗</span></a>
                     <a class="button button-secondary" href="https://www.youtube.com/watch?v=w5b5Py__Tz0"
                         target="_blank" rel="noopener noreferrer">Watch demo on YouTube <span
                             aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+        <section class="section course-proof">
+            <div class="container case-grid">
+                <div>
+                    <p class="eyebrow">Database design</p>
+                    <h2>From twelve tables<br><em>to six.</em></h2>
+                </div>
+                <div class="case-copy">
+                    <p class="lead">I created the data model in MySQL Workbench in January 2026. The final ER diagram
+                        was adopted in the team&rsquo;s technical specification.</p>
+                    <p>The first draft had twelve tables, including a double-entry ledger, status histories and
+                        tokenised card applications. That was more than a four-person, eight-week ATM needed, so I cut
+                        the model down to what the application uses. Version 1 of the diagram had seven tables,
+                        including a daily withdrawal limit table. In the final version that table is gone and the
+                        PIN-attempt table is renamed PinPool.</p>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:1.5rem;">
+                        <figure style="margin:0;">
+                            <img src="img/atm-er-v1.png"
+                                alt="ER diagram version 1 with seven tables: customer, account, card, card-account link, transaction, PIN attempt and daily limit"
+                                style="width:100%;height:auto;display:block;" loading="lazy">
+                            <figcaption>Version 1: seven tables</figcaption>
+                        </figure>
+                        <figure style="margin:0;">
+                            <img src="img/atm-er-final.png"
+                                alt="Final ER diagram with six tables: customer, account, card, card-account link, transaction and PinPool"
+                                style="width:100%;height:auto;display:block;" loading="lazy">
+                            <figcaption>Final version: six tables</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section case-dark">
+            <div class="container">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow eyebrow-light">Reflection</p>
+                        <h2>What I would<br><em>change.</em></h2>
+                    </div>
+                    <p class="heading-aside">The project worked as a demonstration. These are the points I would fix
+                        before calling it secure.</p>
+                </div>
+                <div class="architecture-grid">
+                    <article><span>01</span>
+                        <h3>Authorisation from the token</h3>
+                        <p>Protected operations should take the card identity from the verified JWT, not from a card
+                            id sent in the request body.</p>
+                    </article>
+                    <article><span>02</span>
+                        <h3>Concurrent withdrawals</h3>
+                        <p>The withdrawal logic reads the balance before updating it. Row locking
+                            (<code>SELECT ... FOR UPDATE</code>) or an atomic conditional update would stop parallel
+                            withdrawals from overdrawing an account.</p>
+                    </article>
+                    <article><span>03</span>
+                        <h3>API responses</h3>
+                        <p>Some authentication errors return HTTP 200 with <code>success: false</code>. Proper 400,
+                            401, 403 and 429 status codes and one error format would make the API clearer.</p>
+                    </article>
                 </div>
             </div>
         </section>

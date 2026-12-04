@@ -28,7 +28,7 @@
                     <span>Team of four</span>
                     <span>Advanced Web Applications Project · 15 ECTS</span>
                     <span>Course grade 5 / 5</span>
-                    <span>Eight-week Scrum project · 2026</span>
+                    <span>Eight-week Scrum project · autumn 2026</span>
                 </div>
             </div>
         </section>
@@ -60,9 +60,9 @@
                 <div class="case-copy">
                     <p class="lead">The project was completed as part of a 15-credit Oulu University of Applied
                         Sciences course. I received grade 5.</p>
-                    <p>Over eight weeks, the team used Scrum to plan and deliver the application in short iterations.
-                        My role combined Scrum Master responsibilities for the whole project with selected development
-                        work.</p>
+                    <p>Over eight weeks, the team used Scrum to plan and deliver the application: seven one-week
+                        Sprints (Sprint 0 to 6) and a final week for the presentation and wrap-up. My role combined
+                        Scrum Master responsibilities for the whole project with selected development work.</p>
                     <p>Movie App is a separate course project from my ATM Group Project. The projects had different
                         teams, goals and technical work.</p>
                 </div>
@@ -117,27 +117,68 @@
                     <p class="lead">I was the Scrum Master for the full project and helped the team keep its work,
                         decisions and progress visible.</p>
                     <ul class="case-list">
-                        <li>Facilitated Scrum events from Sprint 0 through Sprint 6 and maintained the team's working
-                            practices and project documentation.</li>
-                        <li>Created and configured the team's Jira and Confluence spaces, then maintained their
-                            settings and access. I arranged an extension to Atlassian's default 30-day trial.</li>
-                        <li>Set up Jira work logging and reporting, and connected Jira with GitHub.</li>
-                        <li>Documented ways of working, the Definition of Done, meeting notes and retrospectives in
-                            Confluence.</li>
-                        <li>Implemented the user account deletion endpoint, removing related user data in a database
-                            transaction, and wrote Jest tests for the deletion logic and Supertest-based tests for the
-                            authenticated REST endpoint.</li>
-                        <li>Built the first version of the movie and TV search feature.</li>
-                        <li>Contributed to group features, including early frontend work on the Groups page.</li>
-                        <li>Created the starting template for the team's project presentation website.</li>
+                        <li>Ran the Scrum events in all seven Sprints. I documented planning, reviews, retrospectives
+                            and weekly meetings in Confluence for Sprints 0 to 2. After that the team kept its meetings
+                            informal and we recorded only decisions and outcomes.</li>
+                        <li>Created and maintained the team&rsquo;s Jira and Confluence spaces. I wrote about half of
+                            the Confluence pages (ways of working, role descriptions, GitHub workflow, test strategy,
+                            meeting templates) and updated the Definition of Done and Definition of Ready.</li>
+                        <li>Set up Jira work logging and reporting and the Jira&ndash;GitHub integration, and managed
+                            Atlassian access and backups. I contacted Atlassian and obtained an additional 28-day trial
+                            extension for Jira and Confluence.</li>
+                        <li>Implemented user account deletion: a REST endpoint that removes the user&rsquo;s data in
+                            one database transaction, with Jest and Supertest tests for the deletion logic and the
+                            authenticated endpoint.</li>
+                        <li>Built the first version of the movie and TV search.</li>
+                        <li>Contributed to the group features: group creation and retrieval, the group details page,
+                            ownership and membership status, and leaving or deleting a group.</li>
+                        <li>Wrote API tests for review creation, duplicate reviews and the JWT-protected endpoint
+                            (AI-assisted).</li>
+                        <li>Built the template for the team&rsquo;s presentation website. In the final presentation I
+                            presented slides 6 to 9 and demonstrated the application.</li>
                     </ul>
-                    <p>The group features were developed by the team. My contribution to the Groups page was an initial
-                        foundation, not ownership of the complete feature.</p>
+                    <p>The group features and the rest of the application were a team effort. My Jira worklog was
+                        158.5 hours.</p>
                     <div class="case-proof-links">
-                        <a class="button button-primary" href="https://github.com/Jani-OAMK/movie-app-group-project"
+                        <a class="button button-primary" href="https://github.com/Jaxi84/movie-app-group-project"
                             target="_blank" rel="noopener noreferrer">View source repository <span
                                 aria-hidden="true">↗</span></a>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section case-dark">
+            <div class="container">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow eyebrow-light">AI project manager</p>
+                        <h2>A Copilot agent<br><em>for the team.</em></h2>
+                    </div>
+                    <p class="heading-aside">I built it alone with LLM assistance. The team used it for information
+                        lookup, documentation, structuring tickets and explaining why something is done a certain
+                        way.</p>
+                </div>
+                <div class="architecture-grid">
+                    <article>
+                        <span>01</span>
+                        <h3>Instructions</h3>
+                        <p>One instruction file sets the agent&rsquo;s role, decision priorities, response format and a
+                            rule never to invent project facts.</p>
+                    </article>
+                    <article>
+                        <span>02</span>
+                        <h3>Knowledge</h3>
+                        <p>Six context files cover the course brief and assessment, Scrum roles, the
+                            Jira/Confluence/GitHub workflow, technical quality, current state and risks, and reusable
+                            templates. Each file is a dated snapshot.</p>
+                    </article>
+                    <article>
+                        <span>03</span>
+                        <h3>Iteration</h3>
+                        <p>The first version explained and documented too much for a short project. Based on team
+                            feedback I added short-answer rules. The Confluence page keeps the version history.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -152,8 +193,9 @@
                     <p class="lead">The project gave me practice balancing team facilitation with hands-on
                         development.</p>
                     <p>I learned to make team processes visible through Jira and Confluence while contributing to a
-                        shared application. On the development side, the project strengthened my experience with
-                        React, REST APIs, PostgreSQL-backed features and automated testing.</p>
+                        shared application, and to fit the amount of process to the team and the size of the project.
+                        On the development side, the project strengthened my experience with React, REST APIs,
+                        PostgreSQL-backed features and automated testing.</p>
                 </div>
             </div>
         </section>
