@@ -21,7 +21,7 @@
                 <h1>IoT <em>Nightlight</em></h1>
                 <p class="case-lead">An ESP8266-based nightlight controlled through a Telegram bot, with timers, sensor
                     readings and a practical physical installation.</p>
-                <div class="case-meta"><span>Project from 2021</span><span>ESP8266 hardware</span><span>Still in
+                <div class="case-meta"><span>Project from 2022</span><span>Milled circuit board</span><span>ESP8266 hardware</span><span>Still in
                         practical use</span></div>
             </div>
         </section>
@@ -37,6 +37,11 @@
                     </p>
                     <p>Commands include turning the light on or off, timed operation for 10, 20 or 30 minutes,
                         temperature readings and an LDR-based light check.</p>
+                    <p>This was an OSAO school project that I designed and built myself, including the milled circuit
+                        board onto which I mounted the ESP8266 board. The nightlight is housed in a wooden decorative model lighthouse: I drilled a hole through it, had a light cover 3D printed and placed the LED in the tower. The LED is switched with a BC547 transistor, and the board carries a
+                        TMP35 temperature sensor and an LDR dusk sensor that share the ESP8266's single analog input. A
+                        small ceramic capacitor improved the temperature sensor's accuracy. The software is based on the
+                        Universal Arduino Telegram Bot library examples by Brian Lough and Vadim Sinitskin.</p>
                     <div class="tag-list"><span>ESP8266</span><span>Arduino / C++</span><span>Telegram Bot
                             API</span><span>WiFiClientSecure</span><span>ArduinoJson</span></div>
                 </div>
@@ -84,6 +89,9 @@
                     <p>The project was built early in my programming studies and before AI-assisted development became
                         part of my workflow. The physical nightlight has remained in use, which gives the project an
                         unusually concrete outcome for an early study project.</p>
+                    <p>Before starting my vocational ICT studies at OSAO, I took the Get familiar with IoT course
+                        (Business Oulu and OSAO). It used different Arduino platforms and sensors, and I learned the C
+                        language and the basics of electronics there.</p>
                     <p>The archived implementation is not production-ready: credentials, user access control,
                         reconnection handling and sensor calibration would need a modern security and reliability
                         review.</p>
